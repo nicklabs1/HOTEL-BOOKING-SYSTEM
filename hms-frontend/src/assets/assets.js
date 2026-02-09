@@ -1,4 +1,4 @@
-import add_icon from "./add_icon.png";
+orimport add_icon from "./add_icon.png";
 import bath_icon from "./bath_icon.png";
 import bed_icon from "./bed_icon.png";
 import calendar_icon from "./calendar_icon.png";
@@ -28,7 +28,7 @@ import tv_icon from "./tv_icon.png";
 import user_icon from "./user_icon.png";
 import users_icon from "./users_icon.png";
 import wifi_icon from "./wifi_icon.png";
-
+export const url="https://hotel-booking-system-yufw.onrender.com";
 export const assets = {
   hero_img,
   rooom,
