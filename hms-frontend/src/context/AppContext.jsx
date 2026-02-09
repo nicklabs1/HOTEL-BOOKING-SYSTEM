@@ -6,7 +6,7 @@ import { hotelsData ,roomsData} from "../assets/assets.js";
 import {toast} from "react-hot-toast"
 import axios from "axios";
 axios.defaults.withCredentials=true;
-axios.defaults.baseURL=import.meta.env.VITE_BACKEND_URL//so that we dont have to write backend port again and again
+axios.defaults.baseURL="https://hotel-booking-system-yufw.onrender.com";//so that we dont have to write backend port again and again
 export const AppContext = createContext();
 
 
