@@ -60,10 +60,13 @@ export const login=async(req,res)=>{
         const token=jwt.sign({id:user._id,role:user.role},process.env.JWT_SECRET,{
             expiresIn:"1d"
         });
-res.cookie("token",token,{
-    httpOnly:true,
-    maxAge:24*60*60*1000,
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  maxAge: 24 * 60 * 60 * 1000,
 });
+
 
 return res.json({message:"login successful",success:true,user});
     }catch(error){
@@ -75,7 +78,12 @@ return res.json({message:"login successful",success:true,user});
 //Logout function
 export const logout=async(req,res)=>{
     try{
-      res.clearCookie("token");
+      res.clearCookie("token", {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+});
+
       return res.json({message:"logout successful",success:true});
     }catch(error){
        return res.json({message:"internal server error",success:false});
